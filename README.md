@@ -1,12 +1,17 @@
 # PairScope
 
-macOS 桌面上的美股配对与情绪看板，由 **louiestone** 制作。可拖动、缩放、置顶，也可以留在桌面层。使用系统原生窗口和图表。支持 macOS 14 及以上版本，安装包同时包含 Apple 芯片和 Intel 版本。
+PairScope 是适用于 **macOS 和 Windows** 的美股配对与情绪桌面看板，由 **louiestone** 制作。点击 ETF 可切换相对 QQQ 的走势，配合 RSI、AAII、CNN 恐贪和 NAAIM 仓位一起查看。两个版本均可缩放、置顶和切换日夜外观。
 
-[下载最新的 Mac 安装包](https://github.com/louiestone/PairScope/releases/latest)
+## 下载
 
-## Windows 桌面预览版
+| 平台 | 下载 | 首次使用 |
+| --- | --- | --- |
+| macOS 14+ · 稳定版 | [下载 DMG（Apple 芯片和 Intel）](https://github.com/louiestone/PairScope/releases/download/v2.0.0/PairScope-2.0.0.dmg) | 打开 DMG，将 PairScope 拖进 Applications。 |
+| Windows 10/11 x64 · 预览版 | [下载 Windows ZIP](https://github.com/louiestone/PairScope/releases/download/v2.0.0/PairScope-Windows-x64.zip) | 完整解压，双击 PairScope.exe。已包含 .NET，需要 Edge WebView2 Runtime。 |
 
-Windows 10/11 x64 可用。[Windows 下载页](https://github.com/louiestone/PairScope/releases/tag/windows-v2.0.0-preview.1) · [使用说明](Windows/使用说明.txt)。完整解压后双击 PairScope.exe。无需安装 .NET，需要 Microsoft Edge WebView2 Runtime。支持两张交互图表、三个自动更新的情绪指标、日夜主题和置顶。此版使用带日期的 NAAIM 文字来源，暂未移植原图 OCR。
+[两个平台的发布说明与 SHA-256 校验文件](https://github.com/louiestone/PairScope/releases/latest) · [Windows 使用说明](Windows/使用说明.txt)
+
+![PairScope 看板读法，左侧为 macOS 实际截图，右侧解释配对动量、RSI 和三个情绪指标](docs/dashboard-guide-zh.png)
 
 ## Mac 安装与外观
 
@@ -18,22 +23,22 @@ Windows 10/11 x64 可用。[Windows 下载页](https://github.com/louiestone/Pai
 
 ## 看板内容
 
-- 默认比较 VTV、CGDV、SCHD、XLP 相对 QQQ 的 ROC(35)。点击标的切换曲线，悬停查看历史值。参数可在设置中修改。
+- 默认比较 VTV、CGDV、SCHD、XLP 相对 QQQ 的 ROC(35)。点击标的切换曲线，悬停查看历史值。两个平台都能调整 ROC 周期。macOS 还可修改配对标的。
 - QQQ 日线 RSI(6) 使用 Wilder 平滑。收盘达到 75 或跌至 22 时标记确认。
 - AAII 显示看多减看空的百分点差。CNN 显示恐贪指数和源时间。NAAIM 显示受访经理平均美股敞口及前期变动。红色表示看板定义的偏多方向，绿色表示偏弱方向。
 
 ## 数据怎样更新
 
-在应用运行、Mac 清醒且联网时，即使看板隐藏或行情设为手动，三个情绪指标也会独立检查。打开或唤醒时立即检查，也可点刷新按钮。应用退出后不发出请求。
+在电脑清醒、联网且应用运行时，两个版本都会自动检查，也可手动刷新。应用退出后停止检查。macOS 可单独暂停行情刷新，三个情绪指标仍会更新。
 
 | 数据 | 自动检查与来源 |
 | --- | --- |
-| AAII | 一般每小时检查。进入预计发布窗口后仍未取得本期、缺数据或请求失败时，每 15 分钟重试。同时比较官网、官方 RSS 和 eOption 报道。缺少当期截止日时，还会核查 Quantral 带明确截止日和三项比例的公开表格。 |
-| NAAIM | 检查频率同 AAII。比较 Daily Chartbook 免费原图、ISABELNET 图文及 eOption 报道，使用 macOS Vision 在本机识别图表并核对日期、数值与变动。只有报道日期时保留标注并重查。官方免费表延迟约三个月。 |
+| AAII | 一般每小时检查。进入预计发布窗口后仍未取得本期、缺数据或请求失败时，每 15 分钟重试。两个平台都核查官网、eOption 和 Quantral 的带日期调查表，macOS 另查官方 RSS。 |
+| NAAIM | 检查频率同 AAII。两个平台都可读取 eOption 文字报道和官方延迟表。macOS 另用 Vision 核验 Daily Chartbook 和 ISABELNET 公开原图中的日期及数据。Windows 预览版不含原图识别。只有报道日期时保留标注并重查。官方免费表延迟约三个月。 |
 | CNN | 美股常规交易时段每分钟、休市每 15 分钟请求 CNN 的指数数据。直连失败或日期落后时比较 [CNN 每日历史备份](https://github.com/whit3rabbit/fear-greed-data)，备份仅显示观察日期，同日优先使用 CNN 直连值。 |
-| 配对行情与 RSI | 从 Yahoo Finance 获取日线。盘中按所选间隔更新，休市一般每 15 分钟。可单独设为手动。零轴穿越和 RSI 阈值按收盘确认。 |
+| 配对行情与 RSI | 从 Yahoo Finance 获取日线。Windows 盘中约每分钟检查。macOS 可选盘中检查间隔或设为手动。两个平台休市时通常每 15 分钟检查。零轴穿越和 RSI 阈值按收盘确认。 |
 
-周度调查通常在美东周四发布，具体时间受节假日和来源转载速度影响。看板区分调查截止日、报道日、检查时间，并保留最近一次有效结果。定时检查不能保证上游立即发布或持续可用。各数据提供方保留数据权利。仓库和 DMG 不附带行情、第三方文章、账户或用户缓存。
+周度调查通常在美东周四发布，具体时间受节假日和来源转载速度影响。看板区分调查截止日、报道日、检查时间，并保留最近一次有效结果。定时检查不能保证上游立即发布或持续可用。各数据提供方保留数据权利。安装包不附带用户缓存、账户或第三方文章。图解只展示历史界面。
 
 ## 构建与维护
 
@@ -52,5 +57,7 @@ Windows 10/11 x64 可用。[Windows 下载页](https://github.com/louiestone/Pai
 ```sh
 build/PairScope.app/Contents/MacOS/PairScope --fetch-check /tmp/pairscope-feeds.json
 ```
+
+macOS 源码位于 [Sources](Sources)，Windows 源码位于 [Windows](Windows)。Windows 的 [构建流程](.github/workflows/windows.yml) 会生成 x64 ZIP，启动打包后的程序并测试交互。维护新版本时，从包含两端源码的同一提交打标签，把 DMG、ZIP 和各自的校验文件放到同一个 GitHub Release。
 
 源码采用 [MIT 许可证](LICENSE)。许可证适用于本项目代码。
