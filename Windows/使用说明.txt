@@ -1,0 +1,12 @@
+PairScope for Windows · 公开预览版 · louiestone
+
+支持 Windows 10/11 x64。先完整解压文件夹，再双击 PairScope.exe。请保留同目录中的文件。
+已包含 .NET 运行时。渲染界面需要 Microsoft Edge WebView2 Runtime，多数系统已预装。若启动提示缺少，可用提示中的微软官方链接安装。
+本版未购买 Windows 代码签名证书，SmartScreen 可能提示“无法识别的应用”。请核对 GitHub 发布来源和 SHA-256。无需管理员权限或关闭系统安全保护。
+
+点击 VTV / CGDV / SCHD / XLP 切换图表，移入曲线查看历史日期及数值。“设置”可修改 ROC 周期、选择主题和切换置顶。QQQ 的 RSI 使用六日 Wilder 平滑和 75 / 22 阈值。
+在应用运行且联网时自动查新。行情和 CNN 通常盘中每分钟检查、盘外每 15 分钟。AAII 和 NAAIM 通常每小时，缺数据、来源失败或仍待调查日期时每 15 分钟重试。可手动刷新。应用关闭后停止检查，休眠后恢复时会重新检查。
+NAAIM 采用公开文字报道及官方延迟表。报道日与调查日分开显示。此预览版未包含 Mac 版的原图 OCR；没有当期可核实来源时显示旧日期或暂无数据。
+这是独立可缩放、可置顶的桌面窗口。Windows 版默认使用四个固定配对，不注册为系统小组件。
+偏好、位置和缓存保存在当前用户 %LOCALAPPDATA%\PairScope。卸载时关闭应用并删除解压文件夹即可，可按需保留缓存。
+源码和数据源说明见 https://github.com/louiestone/PairScope

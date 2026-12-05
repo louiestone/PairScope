@@ -4,7 +4,11 @@ macOS 桌面上的美股配对与情绪看板，由 **louiestone** 制作。可�
 
 [下载最新的 Mac 安装包](https://github.com/louiestone/PairScope/releases/latest)
 
-## 安装与外观
+## Windows 桌面预览版
+
+Windows 10/11 x64 可用。[Windows 下载页](https://github.com/louiestone/PairScope/releases/tag/windows-v2.0.0-preview.1) · [使用说明](Windows/使用说明.txt)。完整解压后双击 PairScope.exe。无需安装 .NET，需要 Microsoft Edge WebView2 Runtime。支持两张交互图表、三个自动更新的情绪指标、日夜主题和置顶。此版使用带日期的 NAAIM 文字来源，暂未移植原图 OCR。
+
+## Mac 安装与外观
 
 打开 DMG，将 PairScope 拖到 Applications，再双击启动。首次启动会获取行情并建立本地缓存。无需账户、API 密钥、辅助功能、录屏或管理员权限。应用只向数据提供方发起出站网络请求。
 

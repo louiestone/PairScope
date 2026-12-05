@@ -1,0 +1,40 @@
+name: Windows portable
+on:
+  workflow_dispatch:
+  push:
+    paths: ['Windows/**','.github/workflows/windows.yml']
+  pull_request:
+    paths: ['Windows/**','.github/workflows/windows.yml']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: node Windows/tests/test.cjs
+      - name: Publish self-contained Windows x64
+        run: dotnet publish Windows/PairScope.csproj -c Release -r win-x64 --self-contained true -p:DebugType=None -p:DebugSymbols=false -o dist/PairScope
+      - name: Open the packaged application with an isolated WebView2 profile
+        shell: pwsh
+        run: |
+          $p = Start-Process -PassThru dist/PairScope/PairScope.exe -ArgumentList '--smoke-test'
+          if (!$p.WaitForExit(90000)) { Stop-Process -Id $p.Id -Force; throw "Window test timed out" }
+          if ($p.ExitCode -ne 0) { throw "Window/bridge/interaction test failed: $($p.ExitCode)" }
+      - name: Package
+        shell: pwsh
+        run: |
+          Copy-Item Windows/使用说明.txt dist/PairScope
+          Compress-Archive -Path dist/PairScope -DestinationPath dist/PairScope-Windows-x64.zip
+          $hash=(Get-FileHash dist/PairScope-Windows-x64.zip -Algorithm SHA256).Hash.ToLower()
+          "$hash  PairScope-Windows-x64.zip" | Set-Content -Encoding ascii dist/Windows-SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PairScope-Windows-x64
+          path: |
+            dist/PairScope-Windows-x64.zip
+            dist/Windows-SHA256SUMS

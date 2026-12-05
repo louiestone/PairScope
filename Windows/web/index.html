@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'"><title>PairScope</title><link rel="stylesheet" href="style.css">
+<header><h1>PairScope</h1><small>WINDOWS</small><button id="settings" aria-label="外观与指标设置">设置</button><button id="refresh">刷新</button></header>
+<div id="controls" hidden><label>ROC 周期 <input id="period" type="number" min="1" max="252" value="35"></label><label>外观 <select id="theme"><option value="system">跟随系统</option><option value="dark">夜间</option><option value="light">日间</option></select></label><label><input id="pin" type="checkbox"> 置顶</label></div>
+<section><h2>相对 QQQ 的配对动量 <em id="periodTag">ROC 35</em></h2><div id="pairs"></div><canvas id="roc" aria-label="配对动量历史图"></canvas><div class="detail" id="rocHint"></div><div class="events" id="rocEvents"></div></section>
+<section><h2>QQQ · 日线 RSI(6) <b id="rsiVal">—</b></h2><canvas id="rsi" aria-label="RSI 历史图"></canvas><div class="detail" id="rsiHint"></div><div class="events" id="rsiEvents"></div></section>
+<div class="cards"><article id="aaii"></article><article id="cnn"></article><article id="naaim"></article></div>
+<footer><span id="priceStatus"></span><br>红偏多 · 绿偏弱　/　louiestone</footer>
+<script src="math.js"></script><script src="feeds.js"></script><script src="app.js"></script></html>

@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict');global.PairMath=require('../web/math.js');const feeds=require('../web/feeds.js');
+const date=Date.parse('2026-12-05T14:00:00Z'), data=(s,cs)=>({symbol:s,bars:cs.map((close,index)=>({close,day:'2026-11-'+String(index+1).padStart(2,'0')})),quoteTime:date-86400000,regularEnd:date});
+const a=data('VTV',[10,9,11,10,13,10,9,14]),q=data('QQQ',Array(8).fill(10));
+assert.deepEqual(PairMath.pair(a,q,1,date).crosses.map(p=>p.up),[true,false,true,false,true]);
+assert.equal(PairMath.rsi(q,6,date).latest.value,50);
+assert.equal(PairMath.rsi(data('QQQ',[1,2,3,4,5,6,7,8]),6,date).latest.value,100);
+assert.equal(PairMath.rsi(data('QQQ',[1,2,3,null,5,6,7,8]),6,date).latest,null);
+const csv='Date,Fear Greed,Rating\n2026-12-03,41,fear\n2026-12-04,39,fear';
+assert.equal(feeds.archive(csv,date).value,39);for(const c of [csv.replace(',39,',',130,'),csv.replace('12-04','12-07'),csv.replaceAll('12-','10-'),csv.replace('Date','Day')])assert.throws(()=>feeds.archive(c,date));
+const post=JSON.stringify([{link:'https://www.eoption.com/a',title:{rendered:'Market Review: December 3, 2026'},content:{rendered:'<p>NAAIM Exposure: 48.1 from 54.5 prior week. AAII Bulls rose to 42.7%.</p>'}}]);
+assert.equal(feeds.reports(post,date,'NAAIM').previous,54.5);
+assert.throws(()=>feeds.reports(post.replace('NAAIM Exposure: 48.1','NAAIM unknown'),date,'NAAIM'));
+assert.equal(feeds.reports(post.replace(' from 54.5 prior week',''),date,'NAAIM').previous,null);
+assert.throws(()=>feeds.reports(post,date-10*86400000,'NAAIM'));
+const dated={date:'2026-12-02',kind:'调查',source:'AAII 官网'},report={date:'2026-12-03',kind:'报道',source:'eOption'};
+assert.equal(feeds.best([dated,report]),dated);assert.equal(feeds.best([{...dated,date:'2026-11-25'},report]),report);
+console.log('Pair math, confirmed signals, timestamps, parser rejection and fallback selection passed.');
